@@ -33,6 +33,17 @@ This is a Muse Space — a fullstack TypeScript app (React client in `client/src
 2. Open it on your Charm or your phone. At a resort it opens on the right park; at home it offers the picker.
 3. Live waits and park hours come from ThemeParks.wiki's public API; the maps are the parks' own official guidemap images, bundled under `client/src/assets`.
 
+## Setting your home
+
+Park Companion never guesses a resort while you're near home — and "home" is yours to define. It's a per-user setting stored in the app; nothing about anyone's home is baked into the code.
+
+Two ways to set it:
+
+1. **In the app:** while you're at home, open the resort picker and tap **Set current location as home**. The same place has a **Clear home** button if you ever want to remove it.
+2. **Ask your Muse:** your Muse can write your home into the app for you — the app exposes a `reportHome` action for the agent, the same way trip hints are written.
+
+What it does: within your home radius (50 km by default), the app shows the resort picker and never auto-picks — not even from a trip your Muse knows about. Away from home, a trip hint wins first, then being near a resort. If no home is set, the app simply never applies the home rule.
+
 ## Author
 
 Chris Knight ([@cwknight on Threads](https://www.threads.com/@cwknight))
