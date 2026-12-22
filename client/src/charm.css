@@ -1,0 +1,1300 @@
+/* Park Companion styles — one brain, two bodies.
+   Phone: full-height responsive layout.
+   Charm: 480×480 round stage, true black, fill-first, controls kept
+   inside the measured safe insets (top ~58px is handled by the stage
+   padding + header; bottom nav sits above the bottom inset). */
+
+.pc-root {
+  background: #000;
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100dvh;
+}
+
+.pc-parkName {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.pc-dateLine {
+  font-size: 0.8125rem;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+/* ---------- shared bits ---------- */
+
+.pc-chip {
+  border: 1px solid var(--border);
+  background: #171410;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.8125rem;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.pc-chip.on {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.pc-chip.live {
+  border-color: #3f7d4e;
+  color: #8fd79b;
+}
+
+.pc-pinBtn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--dim);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.75rem;
+  min-height: 44px;
+  min-width: 64px;
+  flex: none;
+}
+.pc-pinBtn.on {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.pc-miniBtn {
+  border: 1px solid var(--accent);
+  background: #241b06;
+  color: var(--accent);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  min-height: 44px;
+  margin: 4px 6px 4px 0;
+}
+
+.pc-rGroup {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 16px 2px 6px;
+}
+
+.pc-rRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 2px;
+  border-bottom: 1px solid #1d1a13;
+}
+.pc-rRow .rMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pc-rRow .rName {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.pc-rRow.closed .rName {
+  color: var(--dim);
+}
+.pc-rRow .rTag {
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+.pc-rRow .rTag.storm {
+  color: #8fb6e8;
+}
+
+.pc-wait {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #8fd79b;
+  flex: none;
+  min-width: 58px;
+  text-align: right;
+}
+.pc-wait.closed {
+  color: #e5484d;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+.pc-wait.unknown {
+  color: var(--dim);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+}
+
+.pc-fRow {
+  padding: 8px 2px;
+  border-bottom: 1px solid #1d1a13;
+}
+.pc-fRow.done {
+  opacity: 0.55;
+}
+.pc-fRow .fTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.pc-fRow .fName {
+  font-size: 1rem;
+  font-weight: 600;
+  flex: 1;
+}
+.pc-fRow .fDetail {
+  font-size: 0.8125rem;
+  color: var(--text);
+  margin-top: 2px;
+}
+.pc-fRow .fNote {
+  font-size: 0.8125rem;
+  color: var(--dim);
+  margin-top: 2px;
+}
+.pc-fRow .fHours {
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin-top: 3px;
+}
+
+.pc-emptyLine {
+  font-size: 0.875rem;
+  color: var(--dim);
+  padding: 6px 2px;
+}
+
+.pc-footNote {
+  font-size: 0.75rem;
+  color: var(--dim);
+  line-height: 1.5;
+  padding: 14px 2px 20px;
+}
+.pc-footNote a {
+  color: var(--accent);
+}
+
+.pc-feedNote {
+  font-size: 0.8125rem;
+  color: #e8b4b8;
+  background: #2a0f11;
+  border: 1px solid #5c1d21;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 8px 0;
+}
+
+.pc-wxBanner {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  background: #101c2e;
+  border: 1px solid #274a75;
+  color: #cfe2f7;
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin: 8px 0;
+}
+.pc-wxBanner.thunderstorm {
+  background: #2e2410;
+  border-color: #7a5c1d;
+  color: #f7e8c8;
+}
+.pc-wxBanner.soon {
+  background: #241b06;
+  border-color: #7a5c1d;
+  color: #f7e8c8;
+}
+
+.pc-reopenBanner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  background: #0f2a16;
+  border: 1px solid #2c6b3c;
+  color: #c9f0d2;
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin: 8px 0;
+}
+.pc-reopenBanner .pc-miniBtn {
+  margin-left: auto;
+}
+
+.pc-alert {
+  background: #2a0f11;
+  border: 1px solid #5c1d21;
+  border-radius: 10px;
+  padding: 8px 11px;
+  margin: 8px 0;
+}
+.pc-alert .aName {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #f0a3a8;
+}
+.pc-alert .aSub {
+  font-size: 0.75rem;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+.pc-listHead {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+.pc-listSub {
+  font-size: 0.8125rem;
+  color: var(--dim);
+  margin: 2px 0 6px;
+}
+
+.pc-filterRow,
+.pc-mapBtns,
+.pc-pickRow {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.pc-zoneChips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px 0 8px;
+  scrollbar-width: none;
+  /* Edge fade = "more lands this way" cue instead of a mid-chip cut. */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - 30px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent 100%);
+}
+.pc-zoneChips::-webkit-scrollbar {
+  display: none;
+}
+/* Chips keep their natural width and the row scrolls — without
+   this they shrink into unreadable ovals in parks with many lands. */
+.pc-zoneChips .pc-chip {
+  flex: none;
+}
+
+.pc-locLine {
+  font-size: 0.75rem;
+  color: var(--dim);
+  padding-bottom: 4px;
+}
+
+.pc-clockBlock {
+  margin: 2px 0 4px;
+}
+.pc-scrubRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pc-scrub {
+  border: 1px solid var(--border);
+  background: #171410;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.8125rem;
+  min-height: 44px;
+}
+.pc-modePill {
+  border: 1px solid var(--border);
+  background: #171410;
+  color: var(--dim);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  min-height: 44px;
+}
+.pc-modePill.live {
+  color: #8fd79b;
+  border-color: #3f7d4e;
+}
+.pc-clockRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 6px;
+}
+.pc-clockSmall {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+.pc-remain {
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+.pc-wxLine {
+  font-size: 0.8125rem;
+  color: #9fc0e8;
+  margin-top: 2px;
+}
+
+.pc-nearRow {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #1d1a13;
+  padding: 9px 2px;
+  color: var(--text);
+  min-height: 48px;
+}
+.pc-nearRow .nearMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.pc-nearRow .nearName {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.pc-nearRow .nearSub {
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+.pc-nearRow .nearGo {
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.pc-diceBox {
+  margin: 14px 0 2px;
+}
+.pc-diceBtn {
+  border: 1px solid var(--accent);
+  background: #241b06;
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  min-height: 44px;
+}
+.pc-diceResult {
+  font-size: 0.9375rem;
+  margin-top: 8px;
+  color: var(--text);
+}
+
+.pc-dRow {
+  display: flex;
+  gap: 12px;
+  padding: 8px 2px;
+  border-bottom: 1px solid #1d1a13;
+}
+.pc-dTime {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 52px;
+}
+.pc-dText {
+  font-size: 0.9375rem;
+  display: flex;
+  flex-direction: column;
+}
+.pc-dText small {
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+
+.pc-meetCard {
+  background: #241b06;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 10px 0;
+}
+.pc-meetCard .meetTitle {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.pc-meetCard .meetTime {
+  font-size: 0.875rem;
+  color: var(--accent);
+  margin-top: 2px;
+}
+.pc-meetCard .meetDetail {
+  font-size: 0.8125rem;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+.pc-wxCard {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  padding: 4px 2px;
+}
+.pc-wxCard .wxAlert {
+  color: #f0a3a8;
+  margin-top: 6px;
+}
+.pc-wxCard .wxNote {
+  color: var(--dim);
+  font-size: 0.8125rem;
+  margin-top: 8px;
+}
+
+.pc-diagCard {
+  font-size: 0.875rem;
+  padding: 4px 2px;
+}
+.pc-diagCard .wxAlert {
+  color: #f0a3a8;
+  margin: 6px 0;
+}
+.pc-diagCard .wxNote {
+  color: var(--dim);
+  font-size: 0.8125rem;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+.pc-diagList {
+  margin: 8px 0;
+}
+.pc-diagList > div {
+  display: flex;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid #1d1a13;
+}
+.pc-diagList dt {
+  color: var(--dim);
+  min-width: 128px;
+  font-size: 0.8125rem;
+}
+.pc-diagList dd {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.pc-mapImg {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin: 6px 0;
+  background: #fff;
+}
+
+/* Pinch / wheel / drag zoom viewport for the official maps. The image
+   keeps its natural layout size; zoom is a transform on top of it and
+   the container clips the overflow. */
+.pc-mapZoom {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin: 6px 0;
+  background: #fff;
+}
+.pc-mapZoom img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  transform-origin: center center;
+}
+.pc-mapReset {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  min-height: 2.75rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(22, 19, 14, 0.92);
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* scrollable list with end cue */
+.pc-scrollWrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pc-scroll {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 8px;
+  outline: none;
+}
+.pc-scrollHint {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.6875rem;
+  color: var(--dim);
+  padding: 3px 0;
+}
+.pc-scrollWrap.atEnd .pc-scrollHint {
+  visibility: hidden;
+}
+
+.pc-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.pc-navBtn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-top: 2px solid transparent;
+  color: var(--dim);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 10px 2px;
+  min-height: 48px;
+}
+.pc-navBtn.on {
+  color: var(--accent);
+  border-top-color: var(--accent);
+}
+
+/* ---------- travel ---------- */
+
+.pc-travel {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  padding: 24px;
+}
+.pc-travelLabel {
+  font-size: 0.8125rem;
+  color: var(--dim);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pc-travelFlight {
+  font-family: Georgia, serif;
+  font-size: 2.75rem;
+  font-weight: 700;
+}
+.pc-travelRoute {
+  font-size: 1.375rem;
+  color: var(--accent);
+}
+.pc-travelDetail {
+  font-size: 0.9375rem;
+  color: var(--dim);
+}
+
+/* ---------- phone layout ---------- */
+
+.pc-root.phone {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+.pc-phoneHead {
+  /* Safe-area insets are applied per side, never doubled: on the Duo
+     they are asymmetric (the system side column eats one side), and
+     they change live when the device folds or unfolds. */
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 6px
+    max(16px, env(safe-area-inset-left));
+  border-bottom: 1px solid #1d1a13;
+  flex: none;
+}
+.pc-headMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pc-headMeta .pc-rainToggle {
+  margin-left: auto;
+}
+/* The "Scroll for more" cue never renders on the phone: on short
+   viewports it ended up sitting on top of the bottom tab bar. The
+   Charm keeps it (fixed stage, in-flow above its own bar). */
+.pc-root.phone .pc-scrollHint {
+  display: none;
+}
+.pc-rainToggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--dim);
+  padding: 6px 0;
+  min-height: 44px;
+}
+.pc-rainToggle input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+/* Day/mode chips: one horizontally scrollable row at EVERY phone
+   width. This used to live only inside the ≤480px band; on the real
+   Duo cover in the Muse app that band did not match (the chips
+   wrapped into three rows and the headline stayed full-size), so
+   the single-row behaviour is now the phone default, not a
+   breakpoint extra. */
+.pc-root.phone .pc-pickRow {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - 30px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - 30px),
+    transparent 100%
+  );
+}
+.pc-root.phone .pc-pickRow::-webkit-scrollbar {
+  display: none;
+}
+.pc-root.phone .pc-pickRow .pc-chip {
+  flex: none;
+}
+/* The phone page is ONE scrolling column. .pc-phoneScroll is the
+   only scroll container: the page header, the land chips, the clock
+   block, banners and the lists all live inside it and scroll away
+   together. Fixed chrome is just .pc-miniBar on top and
+   .pc-phoneNav at the bottom. (The previous structure kept the
+   header + zone/clock block as flex:none siblings above a small
+   inner list scroller, which is why the list got a tiny strip no
+   matter how compact the header pieces were made.) */
+.pc-phoneScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.pc-miniBar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: max(6px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right)) 6px
+    max(16px, env(safe-area-inset-left));
+  background: #0a0906;
+  border-bottom: 1px solid #1d1a13;
+  font-size: 0.8125rem;
+}
+.pc-miniPark {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pc-miniLand {
+  flex: 1;
+  min-width: 0;
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pc-miniTime {
+  color: var(--dim);
+  white-space: nowrap;
+}
+/* Inside the page scroller the views are plain flow content, not a
+   flex column feeding a nested list scroller. */
+.pc-root.phone .pc-view {
+  display: block;
+}
+.pc-scrollFlat {
+  padding-bottom: 8px;
+}
+.pc-phoneBody {
+  padding: 10px max(16px, env(safe-area-inset-right)) 0
+    max(16px, env(safe-area-inset-left));
+}
+.pc-phoneNav {
+  flex: none;
+  display: flex;
+  background: #0a0906;
+  border-top: 1px solid #1d1a13;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* ---------- iPhone Duo states (Apple HIG + WebKit, Safari 27.1) ----------
+   Apple publishes no CSS breakpoints for the Duo and tells designers
+   to build fluid layouts keyed to size classes, not poses or fixed
+   device widths. The bands below are keyed to the viewport widths
+   WebKit actually reports, so the same fluid layout serves every
+   pose — and any other phone that lands in the same band:
+     · cover display portrait: 382 CSS px wide, 580–618 tall
+     · inner display, two windows side by side: 385 CSS px each
+     · cover display landscape: 594 wide, only 368–406 tall
+     · inner display portrait: 669 wide — "regular" width
+     · inner display landscape: 951 wide, 585–620 tall
+   The cover is a full phone, not a reduced mode: same controls, same
+   hierarchy, nothing removed — chrome is compressed, never cut.
+   Touch targets stay ≥44pt in every band (Apple's floor). */
+
+/* Compact width — the Duo cover display and split-view windows. */
+@media (max-width: 480px) {
+  .pc-phoneHead {
+    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 4px
+      max(12px, env(safe-area-inset-left));
+  }
+  .pc-phoneHead .pc-parkName {
+    font-size: 1.1875rem;
+  }
+  .pc-dateLine {
+    font-size: 0.75rem;
+    margin-top: 0;
+  }
+  .pc-rainToggle {
+    font-size: 0.75rem;
+    padding: 2px 0;
+  }
+  .pc-rainToggle input {
+    width: 20px;
+    height: 20px;
+  }
+  /* Day/mode chips: a single scrollable row, never wrapped rows. */
+  .pc-pickRow {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 6px 0 2px;
+    padding-bottom: 2px;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 calc(100% - 30px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 calc(100% - 30px),
+      transparent 100%
+    );
+  }
+  .pc-pickRow::-webkit-scrollbar {
+    display: none;
+  }
+  .pc-pickRow .pc-chip {
+    flex: none;
+  }
+  .pc-phoneBody {
+    padding: 6px max(12px, env(safe-area-inset-right)) 0
+      max(12px, env(safe-area-inset-left));
+  }
+  .pc-chip {
+    padding: 5px 12px;
+    font-size: 0.78125rem;
+  }
+  .pc-locLine {
+    font-size: 0.75rem;
+  }
+  .pc-clockSmall {
+    font-size: 1.1875rem;
+  }
+  .pc-remain {
+    font-size: 0.75rem;
+  }
+  .pc-scrub,
+  .pc-modePill {
+    padding: 3px 12px;
+  }
+  /* Six tabs across a narrow bar: labels fit, targets stay ≥44pt. */
+  .pc-phoneNav .pc-navBtn {
+    font-size: 0.75rem;
+    padding: 8px 0;
+    min-height: 48px;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .pc-rGroup {
+    margin-top: 12px;
+  }
+}
+
+/* Short viewport — the Duo cover display in landscape is only
+   368–406 CSS px tall, and the inner display in landscape is
+   585–620. Tall stacked chrome would eat the content, so the header
+   collapses to one row: park name, date and rain toggle inline, the
+   day selector still a single scrollable row beneath. Nothing is
+   removed; the same controls take less vertical room. */
+@media (max-height: 480px) {
+  .pc-root.phone .pc-phoneHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 14px;
+    padding-top: max(6px, env(safe-area-inset-top));
+    padding-bottom: 2px;
+  }
+  .pc-root.phone .pc-phoneHead .pc-parkName {
+    font-size: 1.125rem;
+  }
+  .pc-root.phone .pc-headMeta {
+    flex: 1;
+    min-width: 0;
+  }
+  .pc-root.phone .pc-pickRow {
+    flex-basis: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 2px 0 0;
+  }
+  .pc-root.phone .pc-pickRow::-webkit-scrollbar {
+    display: none;
+  }
+  .pc-root.phone .pc-pickRow .pc-chip {
+    flex: none;
+  }
+  .pc-root.phone .pc-phoneBody {
+    padding-top: 4px;
+  }
+  .pc-root.phone .pc-clockBlock {
+    margin: 0;
+  }
+}
+
+/* Regular width — the Duo inner display (669 portrait, 951
+   landscape). Per the HIG, the larger display shows an additional
+   level of hierarchy rather than a stretched phone column: lists
+   flow in two columns. This band starts at 640px so the inner
+   portrait width gets it, while the 594px cover landscape stays
+   compact. An even column count also divides cleanly at the fold. */
+@media (min-width: 640px) {
+  .pc-phoneBody {
+    padding: 14px max(28px, env(safe-area-inset-right)) 0
+      max(28px, env(safe-area-inset-left));
+  }
+  .pc-phoneHead {
+    padding: max(14px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-right)) 8px
+      max(28px, env(safe-area-inset-left));
+  }
+  .pc-root.phone .pc-scrollFlat {
+    columns: 2;
+    column-gap: 36px;
+  }
+  .pc-root.phone .pc-scrollFlat > * {
+    break-inside: avoid;
+  }
+}
+
+/* ---------- charm layout ----------
+   The user-approved tester design (Park Companion Charm Tester,
+   on-device approved 2026-12-21): the sun wash as pure background,
+   eight-button edge navigation copied from the tester's geometry,
+   and a centre column — header (view · land, once, big) over ONE
+   central scroller that nothing overlays. All chrome is sized in
+   container units (cqw of the stage): at the 480px design size
+   1cqw = 4.8px, and if the WebView reports a smaller square the
+   whole design scales proportionally instead of clipping fixed-px
+   elements. */
+
+.pc-root.charm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100dvh;
+  overflow: hidden;
+}
+.pc-stage {
+  position: relative;
+  width: min(100vw, 100dvh);
+  height: min(100vw, 100dvh);
+  max-width: 480px;
+  max-height: 480px;
+  box-sizing: border-box;
+  container-type: size;
+  /* Tester geometry: the stage is the round glass itself. (Fixed
+     px, not cqw: the stage IS the container, so its own cqw would
+     resolve against the viewport instead.) */
+  border-radius: 144px;
+  overflow: hidden;
+  background: #000;
+}
+
+/* Sun wash — background only, never touchable. Four linear
+   gradients bleeding in from the four edges plus a soft radial for
+   the corners; reach (--wash-r), centre clear stop (--wash-in) and
+   colour (--wash-c) are set from JS by the percent of the park day
+   elapsed. Copied from the approved tester. */
+.pc-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--wash-c) 0, rgba(0, 0, 0, 0) var(--wash-r)),
+    linear-gradient(to top, var(--wash-c) 0, rgba(0, 0, 0, 0) var(--wash-r)),
+    linear-gradient(to right, var(--wash-c) 0, rgba(0, 0, 0, 0) var(--wash-r)),
+    linear-gradient(to left, var(--wash-c) 0, rgba(0, 0, 0, 0) var(--wash-r)),
+    radial-gradient(circle 340px at 50% 50%, rgba(0, 0, 0, 0) var(--wash-in), var(--wash-c) 100%);
+}
+
+/* Camera cutout: a small circle hugging the lens only — the real
+   hole is a plain circle around the camera, no wings (per
+   on-device correction, 2026-12-21). Centred on the lens (240,19)
+   at the 480 design size; radius 22 against the lens's 12, so the
+   Around band runs behind it and only the circle itself is spared. */
+.pc-scoop {
+  position: absolute;
+  top: -0.6cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 9.17cqw;
+  height: 9.17cqw;
+  z-index: 6;
+  pointer-events: none;
+  background: #000;
+  border-radius: 50%;
+}
+.pc-lens {
+  position: absolute;
+  top: 1.46cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5cqw;
+  height: 5cqw;
+  border-radius: 50%;
+  z-index: 7;
+  pointer-events: none;
+  background: radial-gradient(circle at 42% 38%, #3d4657 0 22%, #171a21 55%, #050506 100%);
+  border: 2px solid #26262e;
+}
+
+/* Eight-button edge navigation — geometry and states copied from
+   the approved tester: Floating Sliver corners at the locked 18px,
+   edge-centre tabs, labels inside each shape. Pressed = light fill;
+   active view = amber fill + stroke. Haptics only. */
+.pc-edgeBtns {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* The SVG spans the whole stage, but its root box must NOT take
+     hits: in the Charm's WebView an <svg> element is hit-testable
+     across its entire box, so without this the nav layer silently
+     swallowed every tap and scroll gesture aimed at the content
+     below it (centre list never scrolled, Times/Menu controls and
+     pin buttons never received a tap — only the painted edge
+     shapes, hit-tested as shapes, ever worked). The root passes
+     everything through; each button group opts back in for its
+     painted shape only. */
+  pointer-events: none;
+}
+.pc-edgeBtns g.tap {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+  outline: none;
+}
+.pc-edgeBtns .shape {
+  fill: #2b2b33;
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: fill 0.07s ease;
+}
+.pc-edgeBtns g.tap.pressed .shape {
+  fill: #f5f5f7;
+}
+.pc-edgeBtns g.tap.active .shape {
+  fill: #4a3a16;
+  stroke: var(--accent);
+}
+.pc-edgeBtns text {
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  fill: var(--text);
+  text-anchor: middle;
+  pointer-events: none;
+  transition: fill 0.07s ease;
+}
+.pc-edgeBtns g.tap.pressed text {
+  fill: #101014;
+}
+.pc-edgeBtns g.tap.active text {
+  fill: #ffd9a0;
+}
+
+/* Centre column: inset clears every edge button (tester: left/right
+   68px, top 52px, bottom 78px at the 480 design size). Holds the
+   header and the one scroller; NOTHING overlays the scroller — the
+   edge buttons live outside this box, the wash behind it. */
+.pc-charmBody {
+  position: absolute;
+  left: 14.17cqw;
+  right: 14.17cqw;
+  top: 10.83cqw;
+  bottom: 16.25cqw;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+/* The header names the view and land ONCE, big (tester: 23px at
+   design size). The land is a button — tap cycles to the next land,
+   as the old land pill did — styled as header text, not chrome. */
+.pc-charmHead {
+  flex: none;
+  text-align: center;
+  padding: 0.4cqw 0.8cqw 0;
+}
+.pc-charmViewName {
+  font-size: 4.8cqw;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+.pc-charmLand {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  font: inherit;
+  font-weight: 700;
+  color: #ffd9a0;
+  cursor: pointer;
+}
+.pc-root.charm .pc-scroll {
+  /* Tester scroller: a translucent black panel over the wash,
+     thin border, big radius, roomier padding. */
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 5.4cqw;
+  padding: 1.25cqw 3.3cqw 1.7cqw;
+  margin-top: 1.25cqw;
+}
+.pc-root.charm .pc-scrollHint {
+  display: none;
+}
+
+/* Charm controls block (inside Times): day chips wrap to two tidy
+   rows instead of a horizontal scroller — at Charm width every day
+   stays visible and tappable. */
+.pc-pickRow.charm {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.pc-pickRow.charm .pc-chip {
+  flex: 1 1 29%;
+}
+.pc-charmControls .pc-locLine {
+  padding-bottom: 8px;
+}
+
+/* Charm-native row sizing at the approved tester's final sizes:
+   names 20px, sub-lines 15px, waits 18px — same content, roomier
+   rows (11px vertical padding), no extra rows crammed in. */
+.pc-charmBody .pc-rRow .rName,
+.pc-charmBody .pc-fRow .fName {
+  font-size: 1.25rem;
+}
+.pc-root.charm .pc-rRow,
+.pc-root.charm .pc-fRow {
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+.pc-charmBody .pc-wait {
+  font-size: 1.125rem;
+  min-width: 58px;
+}
+
+/* ---------- charm type bump (Charm ONLY — phone untouched) ----------
+   A ~+10–15% pass over every text size the Charm renders, scoped to
+   .pc-root.charm so no phone rule changes. Before → after at the
+   480px design size (rem sizes are device-independent):
+     body / names   15px → 17px   (.rName, .fName, dice, dText)
+     values / waits 16px → 18px   (.pc-wait, .nearName)
+     hero / heads   22px → 24–25px (.pc-listHead, .pc-clockSmall)
+     body copy      13px → 15px   (chips, details, notes, banners)
+     small copy     14px → 16px   (.pc-emptyLine, alert titles)
+     labels         12px → 14px   (.pc-rGroup, tags, hours, pin btns)
+   The chrome above is in cqw and was bumped in the same proportion
+   (land name 16.1→17.5px, clock 18.7→20.9px, tabs 16.8→18.7px).
+   Rows grow a few px taller — the pin button's 44px floor already
+   set most row heights, so the first Around screen (alert band +
+   group header + 3 rows ≈ 300px) still fits the ~328px scroller. */
+.pc-root.charm .pc-chip {
+  font-size: 0.9375rem;
+}
+.pc-root.charm .pc-pinBtn {
+  font-size: 0.875rem;
+}
+.pc-root.charm .pc-miniBtn {
+  font-size: 0.9375rem;
+}
+.pc-root.charm .pc-rGroup {
+  font-size: 0.875rem;
+}
+.pc-root.charm .pc-rRow .rTag {
+  font-size: 0.9375rem;
+}
+.pc-root.charm .pc-wait.closed {
+  font-size: 0.9375rem;
+}
+.pc-root.charm .pc-wait.unknown {
+  font-size: 0.8125rem;
+}
+.pc-root.charm .pc-fRow .fDetail,
+.pc-root.charm .pc-fRow .fNote {
+  font-size: 0.9375rem;
+}
+.pc-root.charm .pc-fRow .fHours {
+  font-size: 0.875rem;
+}
+.pc-root.charm .pc-emptyLine {
+  font-size: 1rem;
+}
+.pc-root.charm .pc-footNote {
+  font-size: 0.875rem;
+}
+.pc-root.charm .pc-feedNote,
+.pc-root.charm .pc-wxBanner {
+  font-size: 0.9375rem;
+}
+.pc-root.charm .pc-reopenBanner {
+  font-size: 1rem;
+}
+.pc-root.charm .pc-alert .aName {
+  font-size: 1rem;
+}
+.pc-root.charm .pc-alert .aSub {
+  font-size: 0.875rem;
+}
+.pc-root.charm .pc-listHead {
+  font-size: 1.5rem;
+}
+.pc-root.charm .pc-listSub {
+  font-size: 0.9375rem;
+}
+.pc-root.charm .pc-locLine {
+  font-size: 0.875rem;
+}
+.pc-root.charm .pc-clockSmall {
+  font-size: 1.5625rem;
+}
+.pc-root.charm .pc-remain,
+.pc-root.charm .pc-wxLine,
+.pc-root.charm .pc-scrub {
+  font-size: 0.9375rem;
+}
+.pc-root.charm .pc-modePill {
+  font-size: 0.875rem;
+}
+.pc-root.charm .pc-rainToggle {
+  font-size: 0.9375rem;
+}
+.pc-root.charm .pc-nearRow .nearName {
+  font-size: 1.25rem;
+}
+.pc-root.charm .pc-nearRow .nearSub {
+  font-size: 0.9375rem;
+}
+.pc-root.charm .pc-nearRow .nearGo {
+  font-size: 1.375rem;
+}
+.pc-root.charm .pc-diceBtn,
+.pc-root.charm .pc-diceResult {
+  font-size: 1.0625rem;
+}
+.pc-root.charm .pc-dTime,
+.pc-root.charm .pc-dText {
+  font-size: 1.0625rem;
+}
+.pc-root.charm .pc-dText small {
+  font-size: 0.875rem;
+}
+.pc-root.charm .pc-meetCard .meetTitle {
+  font-size: 1.125rem;
+}
+.pc-root.charm .pc-meetCard .meetTime {
+  font-size: 1rem;
+}
+.pc-root.charm .pc-meetCard .meetDetail {
+  font-size: 0.9375rem;
+}
+.pc-root.charm .pc-wxCard {
+  font-size: 1rem;
+}
+.pc-root.charm .pc-wxCard .wxNote {
+  font-size: 0.9375rem;
+}
+.pc-root.charm .pc-diagCard {
+  font-size: 1rem;
+}
+.pc-root.charm .pc-diagCard .wxNote {
+  font-size: 0.9375rem;
+}
+.pc-root.charm .pc-diagList dt,
+.pc-root.charm .pc-diagList dd {
+  font-size: 0.9375rem;
+}
+.pc-zoneBtn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 2px 0 4px;
+  min-height: 48px;
+}
+.pc-zonePill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #241b06;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+.pc-zonePill .zname {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.pc-zonePill .arr {
+  font-size: 1.125rem;
+  color: var(--accent);
+}

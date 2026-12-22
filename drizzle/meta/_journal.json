@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796783500672,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796783500672,
+      "tag": "0002_shared_state_and_pins",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796783764664,
+      "tag": "0003_location_hysteresis_pending_zone",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797117728155,
+      "tag": "0004_manual_land_activity_timestamp",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797901440297,
+      "tag": "0005_trip_context_hint",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "A generalized theme park companion for any park day at Universal Orlando, Disneyland Resort, and Walt Disney World: live wait times, rides and food by land, official maps where loaded, pins, and weather — opening on the right resort from trip awareness or GPS, and on a simple picker at home. Works in a round Muse Charm view, a responsive phone view, and a home-screen widget.",
+  "entry": "client/dist/index.html",
+  "managedCronJobs": [],
+  "name": "Park Companion",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "park-companion",
+  "targets": [
+    "mobile",
+    "desktop",
+    "widget"
+  ],
+  "widgets": [
+    { "id": "park", "name": "Park Companion", "refreshMinutes": 15 }
+  ]
+}
